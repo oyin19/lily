@@ -1,0 +1,9 @@
+{
+  "Name": "your frist party member",
+  "Author": "Master Asror & Ellen",
+  "Version": "2.0.0",
+  "Description": "Standalone companion mod with Floor 120 Mines rescue CG, 5-quest care story, custom player naming, resting-to-maid progression, casual chat, and smooth follow.",
+  "UniqueID": "AsrorEllen.LilyYourFarmmatePlus",
+  "EntryDll": "LilyYourFarmmatePlus.dll",
+  "MinimumApiVersion": "4.0.0"
+}

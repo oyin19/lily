@@ -1,0 +1,330 @@
+{
+  "mod": {
+    "name": "your frist party member",
+    "uniqueId": "AsrorEllen.LilyYourFarmmatePlus",
+    "version": "2.0.0",
+    "author": "Master Asror & Ellen",
+    "entryDll": "LilyYourFarmmatePlus.dll",
+    "minimumApiVersion": "4.0.0",
+    "compatibility": [
+      "Vanilla",
+      "Stardew Valley Expanded (SVE)"
+    ]
+  },
+  "description": "Mod companion mandiri untuk Stardew Valley dengan alur cerita penyelamatan di Mines Lantai 120, 5 quest perawatan, penamaan kustom oleh pemain, progresi pakaian resting-to-maid, pembantu kebun & belanja ke Pierre (kompatibel Vanilla & SVE), tas 108 slot dengan transfer otomatis ke inventory pemain, serta obrolan santai.",
+  "features": [
+    {
+      "name": "Companion & Follow",
+      "description": "Lily dapat diajak mengikuti pemain menjelajah map maupun Mines, serta otomatis menyusul saat pemain berpindah lokasi.",
+      "files": [
+        "Features/FollowPlayer/FollowPlayerService.cs",
+        "Core/MasterFinderService.cs",
+        "Core/CompanionSpawner.cs"
+      ]
+    },
+    {
+      "name": "Farm Helper",
+      "description": "Membantu panen, tanam bibit sesuai musim dengan pemilihan area, siram tanaman, beri makan & elus ternak, bersihkan batu/ranting/rumput, mancing ikan musiman, atau mengerjakan semua tugas sekaligus.",
+      "files": [
+        "Features/FarmHelper/FarmHelperService.cs",
+        "Features/FarmHelper/FarmWorkExecutor.cs",
+        "Features/FarmHelper/FarmTileScanner.cs",
+        "Features/FarmHelper/FarmJobType.cs",
+        "Features/FarmHelper/PlantAreaSelectorMenu.cs",
+        "Features/FarmHelper/CjbSeedCatalogService.cs"
+      ]
+    },
+    {
+      "name": "Pierre Shopping Trip",
+      "description": "Lily dapat disuruh pergi ke toko Pierre untuk membeli bibit musiman menggunakan rute dinamis yang aman untuk map Vanilla maupun SVE.",
+      "files": [
+        "Features/FarmHelper/PierreShoppingService.cs",
+        "Features/FarmHelper/ShopRouteResolver.cs"
+      ]
+    },
+    {
+      "name": "Guild Bag (108 Slot & Auto-Transfer)",
+      "description": "Tas penyimpanan global 3 halaman (108 slot) yang otomatis memindahkan hasil kerja ke inventory pemain saat Lily melapor, dengan sisa item tetap aman di tas jika inventory penuh.",
+      "files": [
+        "Features/GuildBag/GuildBagService.cs",
+        "Core/InventoryGuardService.cs"
+      ]
+    },
+    {
+      "name": "Casual Chat",
+      "description": "Obrolan ambient dan sapaan natural berdasarkan waktu, cuaca, serta tahap cerita dengan cooldown dan bonus poin pertemanan harian.",
+      "files": [
+        "Features/CasualChat/CasualChatService.cs"
+      ]
+    },
+    {
+      "name": "Appearance & Wardrobe",
+      "description": "Kustomisasi pakaian (resting, maid, magician) dan gaya rambut secara langsung melalui menu Wardrobe.",
+      "files": [
+        "Features/Appearance/ModularAppearanceService.cs",
+        "Features/Appearance/OutfitPreset.cs",
+        "Features/Appearance/WardrobeMenu.cs"
+      ]
+    },
+    {
+      "name": "Autonomous Wander & Recovery",
+      "description": "Aktivitas mandiri di FarmHouse saat masa pemulihan (tidur, menonton TV dengan laporan cuaca, berjalan santai) dan jelajah bebas di luar ruangan.",
+      "files": [
+        "Features/Recovery/RecoveryRoutineService.cs",
+        "Features/Recovery/AutonomousWanderService.cs"
+      ]
+    },
+    {
+      "name": "Story Cutscenes & Care Quests",
+      "description": "Alur cerita lengkap dari gulungan misterius, pertemuan Krobus/Wizard/Marlon di Mines, penyelamatan lantai 120, adegan Carry Home, Truth Cutscene di FarmHouse, hingga 5 Care Quest.",
+      "files": [
+        "Features/Story/MinesProgressionService.cs",
+        "Features/Story/RiddleNoteService.cs",
+        "Features/Story/CarryHomeService.cs",
+        "Features/Story/FarmHouseTruthCutscene.cs",
+        "Features/Story/StoryQuestService.cs"
+      ]
+    },
+    {
+      "name": "Cutscene Sequencer, Watchdog & Dialogue Paginator",
+      "description": "Mengunci urutan dialog antar NPC agar tidak saling menyelak, memecah dialog panjang ke beberapa halaman (#$b#), dan memantau pergerakan NPC cutscene agar tidak tersangkut.",
+      "files": [
+        "Core/CutsceneSequencer.cs",
+        "Core/CutsceneMovementWatchdog.cs",
+        "Core/DialoguePaginator.cs",
+        "Core/StoryTimeline.cs"
+      ]
+    },
+    {
+      "name": "Location Anchor Resolver (Vanilla & SVE)",
+      "description": "Mencari titik warp dan koordinat aman secara dinamis dari data map agar semua fitur dan cutscene berjalan mulus di Vanilla maupun SVE.",
+      "files": [
+        "Core/LocationAnchorResolver.cs",
+        "Core/MapTileHelper.cs"
+      ]
+    }
+  ],
+  "storyTimeline": [
+    { "step": 0, "name": "CrowScroll", "description": "Burung gagak mengantarkan Dark Crimson Riddle Scroll." },
+    { "step": 1, "name": "BusStopKrobus", "description": "Pertemuan rahasia dengan Krobus di BusStop." },
+    { "step": 2, "name": "LakeWitch", "description": "Petunjuk dari Wizard di area Mountain/Danau." },
+    { "step": 3, "name": "MineEntranceMarlon", "description": "Marlon memperingatkan bahaya di pintu masuk Mines." },
+    { "step": 4, "name": "Floor1Narration", "description": "Narasi misterius saat memasuki Mines Lantai 1." },
+    { "step": 5, "name": "Floor4Krobus", "description": "Krobus memberi petunjuk lanjutan di Lantai 4." },
+    { "step": 6, "name": "Floor40Goblin", "description": "Segel dan tantangan di Lantai 40." },
+    { "step": 7, "name": "Floor60Krobus", "description": "Pertemuan dengan Krobus di Lantai 60." },
+    { "step": 8, "name": "Floor80Marlon", "description": "Marlon muncul membantu di Lantai 80." },
+    { "step": 9, "name": "Floor81Arena", "description": "Pertarungan dan segel di Lantai 81+." },
+    { "step": 10, "name": "KrobusBedside", "description": "Krobus memperingatkan kondisi mendesak." },
+    { "step": 11, "name": "Floor120Rescue", "description": "Penyelamatan Lily di Mines Lantai 120." },
+    { "step": 12, "name": "MorningOrigin", "description": "Pagi pertama setelah penyelamatan di FarmHouse." },
+    { "step": 13, "name": "MarlonOrderVisit", "description": "Kunjungan Marlon, Wizard, dan Krobus mengungkap kebenaran." },
+    { "step": 14, "name": "CareQuests", "description": "Menjalankan 5 quest perawatan untuk memulihkan Lily." },
+    { "step": 15, "name": "Completed", "description": "Seluruh misi cerita utama selesai; status kencan & gelar terbuka." }
+  ],
+  "careQuests": [
+    {
+      "stage": 2,
+      "questId": "AsrorEllen.CareQ1",
+      "requiredItems": [
+        { "id": "(O)771", "name": "Fiber", "count": 5 },
+        { "id": "(O)78", "name": "Cave Carrot", "count": 3 },
+        { "id": "(O)724", "name": "Maple Syrup", "count": 1 }
+      ],
+      "friendshipReward": 150,
+      "notes": "Membuka menu penamaan kustom jika belum diisi."
+    },
+    {
+      "stage": 3,
+      "questId": "AsrorEllen.CareQ2",
+      "requiredItems": [
+        { "id": "(O)773", "name": "Life Elixir", "count": 1 },
+        { "id": "(O)395", "name": "Coffee", "count": 1 }
+      ],
+      "friendshipReward": 200,
+      "notes": "Membuka progresi penampilan maid."
+    },
+    {
+      "stage": 4,
+      "questId": "AsrorEllen.CareQ3",
+      "requiredItems": [
+        { "id": "(O)428", "name": "Cloth", "count": 2 },
+        { "id": "(O)769", "name": "Void Essence", "count": 1 },
+        { "id": "(O)80", "name": "Quartz", "count": 1 }
+      ],
+      "friendshipReward": 250,
+      "notes": "Memperbarui penampilan Lily."
+    },
+    {
+      "stage": 5,
+      "questId": "AsrorEllen.CareQ4",
+      "requiredItems": [
+        { "id": "(O)768", "name": "Solar Essence", "count": 5 },
+        { "id": "(O)769", "name": "Void Essence", "count": 5 },
+        { "id": "(O)84", "name": "Frozen Tear", "count": 1 }
+      ],
+      "friendshipReward": 300,
+      "notes": "Persiapan menuju tahap akhir pemulihan."
+    },
+    {
+      "stage": 6,
+      "questId": "AsrorEllen.CareQ5",
+      "requiredItems": [
+        { "id": "(O)220 / (O)221", "name": "Chocolate Cake or Pink Cake", "count": 1 },
+        { "id": "(O)72", "name": "Diamond", "count": 1 }
+      ],
+      "friendshipReward": 500,
+      "notes": "Menyelesaikan cerita utama, mengaktifkan IsDating, dan membuka gelar 'The Owner Who Left Behind \"Master\"'."
+    }
+  ],
+  "consoleCommands": [
+    { "command": "lily_test", "description": "Preview companion portrait expressions (0-9).", "usage": "lily_test [index]" },
+    { "command": "lily_follow", "description": "Toggle companion following the player ON or OFF.", "usage": "lily_follow" },
+    { "command": "lily_story", "description": "Preview story scenes.", "usage": "lily_story [whisper|cg]" },
+    { "command": "lily_quest", "description": "Check or turn in the active care quest.", "usage": "lily_quest [turnin]" },
+    { "command": "lily_name", "description": "Open the Naming Menu to name or rename your companion.", "usage": "lily_name" },
+    { "command": "lily_spawn", "description": "Spawn your standalone companion immediately for testing (optional: maid).", "usage": "lily_spawn [maid]" },
+    { "command": "lily_mine", "description": "Warp directly into The Mines for story testing.", "usage": "lily_mine [1|120]" },
+    { "command": "lily_outfit", "description": "Switch companion modular outfit live.", "usage": "lily_outfit [resting|maid|magician]" },
+    { "command": "lily_hair", "description": "Change companion hairstyle ID live (0-73).", "usage": "lily_hair <id>" },
+    { "command": "lily_wardrobe", "description": "Open the Companion Wardrobe customization window.", "usage": "lily_wardrobe" },
+    { "command": "lily_dwarf", "description": "Open the Dwarf 100,000g ransom interaction (after 3-day countdown expires).", "usage": "lily_dwarf" },
+    { "command": "lily_reset", "description": "Reset all story flags back to Stage 0 for fresh testing.", "usage": "lily_reset" },
+    { "command": "lily_note", "description": "Give and open the Dark Crimson Riddle Scroll.", "usage": "lily_note" },
+    { "command": "lily_debug_farm", "description": "Mencetak status terkini pekerjaan kebun dan status internal FarmHelperService.", "usage": "lily_debug_farm" },
+    { "command": "lily_reset_farm", "description": "Mereset batas harian pekerjaan kebun Lily agar bisa diuji ulang hari ini.", "usage": "lily_reset_farm" },
+    { "command": "lily_debug_cjb", "description": "Menjalankan diagnosa refleksi CJB Item Spawner dan mencetak detail log ke terminal SMAPI.", "usage": "lily_debug_cjb" },
+    { "command": "lily_restore_bag", "description": "Memulihkan seluruh isi tas pemain dari backup otomatis terakhir jika terjadi kehilangan item.", "usage": "lily_restore_bag" }
+  ],
+  "keybinds": {
+    "B": "Membuka / menutup Tas Penyimpanan Lily (Guild Bag 108 slot)",
+    "Tab / RightShoulder": "Pindah ke halaman berikutnya di dalam Tas Lily",
+    "LeftShoulder": "Pindah ke halaman sebelumnya di dalam Tas Lily",
+    "F10": "Toggle debug overlay untuk Autonomous Wander"
+  },
+  "config": {
+    "TriggerDistanceTiles": {
+      "default": 3.5,
+      "description": "Jarak maksimal (dalam tile) untuk memicu interaksi/obrolan ambient."
+    },
+    "ChatCooldownSeconds": {
+      "default": 45,
+      "description": "Jeda waktu (detik) antar obrolan ambient Lily."
+    },
+    "DailyChatFriendshipPoints": {
+      "default": 10,
+      "description": "Poin pertemanan harian dari obrolan santai."
+    },
+    "FarmWorkDurationInGameMinutes": {
+      "default": 60,
+      "description": "Durasi kerja kebun Lily dalam menit waktu game."
+    }
+  },
+  "assets": [
+    { "file": "crimson_scroll_icon.png", "purpose": "Ikon item Dark Crimson Riddle Scroll." },
+    { "file": "lily_floor120_cross.png", "purpose": "CG / ilustrasi penyelamatan di Mines Lantai 120." },
+    { "file": "lily_magician_overworld.png", "purpose": "Sprite overworld Lily versi magician." },
+    { "file": "lily_magician_portrait.png", "purpose": "Portrait Lily versi magician." },
+    { "file": "lily_maid_overworld.png", "purpose": "Sprite overworld Lily versi maid." },
+    { "file": "lily_portrait_10expr.png", "purpose": "Portrait utama Lily (10 ekspresi)." },
+    { "file": "lily_resting_overworld.png", "purpose": "Sprite overworld Lily saat masa pemulihan (resting)." },
+    { "file": "lily_resting_portrait.png", "purpose": "Portrait Lily saat masa pemulihan (resting)." },
+    { "file": "cute_anime_girl_with_sho-Idle.png", "purpose": "Spritesheet animasi idle tambahan." },
+    { "file": "cute_anime_girl_with_sho-Idle.json", "purpose": "Metadata frame untuk spritesheet idle." },
+    { "file": "magician_walk_4x4.jpg", "purpose": "Referensi/konsep sprite jalan magician." },
+    { "file": "resting_poses_4x1.jpg", "purpose": "Referensi/konsep pose resting." },
+    { "file": "resting_walk_256x512.png", "purpose": "Spritesheet jalan resting ukuran 256x512." },
+    { "file": "resting_walk_4x4.jpg", "purpose": "Referensi/konsep sprite jalan resting." }
+  ],
+  "folderStructure": {
+    "Core": {
+      "description": "Utilitas inti, sequencer cutscene, watchdog pergerakan, paginasi dialog, resolver map Vanilla/SVE, dan data save.",
+      "files": [
+        "CompanionMagicAnimator.cs",
+        "CompanionSpawner.cs",
+        "CutsceneMovementWatchdog.cs",
+        "CutsceneSequencer.cs",
+        "DialoguePaginator.cs",
+        "InventoryGuardService.cs",
+        "LilyFinder.cs",
+        "LocationAnchorResolver.cs",
+        "MapTileHelper.cs",
+        "MasterFinderService.cs",
+        "MovementHelper.cs",
+        "RomanceSaveData.cs",
+        "StoryTimeline.cs"
+      ]
+    },
+    "Features/Appearance": {
+      "description": "Sistem pakaian modular dan menu Wardrobe.",
+      "files": [
+        "ModularAppearanceService.cs",
+        "OutfitPreset.cs",
+        "WardrobeMenu.cs"
+      ]
+    },
+    "Features/CasualChat": {
+      "description": "Obrolan ambient dan sapaan harian.",
+      "files": [
+        "CasualChatService.cs"
+      ]
+    },
+    "Features/Diagnostics": {
+      "description": "Perintah konsol SMAPI, HUD koordinat map, dan menu uji cutscene.",
+      "files": [
+        "FarmHelperDebugger.cs",
+        "LilyTestCommand.cs",
+        "MapCoordinateHud.cs",
+        "SceneTesterMenu.cs"
+      ]
+    },
+    "Features/FarmHelper": {
+      "description": "Pembantu kebun, pemindai lahan, belanja ke Pierre, dan integrasi katalog bibit.",
+      "files": [
+        "CjbSeedCatalogService.cs",
+        "FarmHelperService.cs",
+        "FarmJobType.cs",
+        "FarmTileScanner.cs",
+        "FarmWorkExecutor.cs",
+        "PierreShoppingService.cs",
+        "PlantAreaSelectorMenu.cs",
+        "ShopRouteResolver.cs"
+      ]
+    },
+    "Features/FollowPlayer": {
+      "description": "Logika Lily mengikuti pemain.",
+      "files": [
+        "FollowPlayerService.cs"
+      ]
+    },
+    "Features/GuildBag": {
+      "description": "Tas global 108 slot dan transfer otomatis ke inventory pemain.",
+      "files": [
+        "GuildBagService.cs"
+      ]
+    },
+    "Features/Recovery": {
+      "description": "Rutinitas pemulihan di dalam rumah dan jalan-jalan otonom.",
+      "files": [
+        "AutonomousWanderService.cs",
+        "RecoveryRoutineService.cs"
+      ]
+    },
+    "Features/Story": {
+      "description": "Seluruh adegan cerita, progresi Mines, Carry Home, dan Care Quest.",
+      "files": [
+        "CarryHomeService.cs",
+        "FarmHouseTruthCutscene.cs",
+        "MinesProgressionService.cs",
+        "RiddleNoteService.cs",
+        "StoryQuestService.cs"
+      ]
+    },
+    "assets": {
+      "description": "Aset gambar sprite, portrait, ikon, dan CG mod."
+    },
+    "i18n": {
+      "description": "File terjemahan dialog dan teks quest (default.json, en.json)."
+    }
+  }
+}

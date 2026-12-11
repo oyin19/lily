@@ -1,0 +1,7 @@
+{
+  "TriggerDistanceTiles": 3.5,
+  "ChatCooldownSeconds": 45,
+  "DailyChatFriendshipPoints": 10,
+  "FarmWorkDurationInGameMinutes": 60,
+  "QuestMode": true
+}

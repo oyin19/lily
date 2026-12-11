@@ -1,0 +1,77 @@
+{
+  "character": {
+    "id": "1b38f33a-2475-475f-b41e-91e193c54153",
+    "name": "Idle",
+    "prompt": "cute anime girl with short blonde bob hair and blue eyes, wearing a simple cozy cream-white nightdress and soft beige shoulder shawl, Stardew Valley 16-bit pixel art style, clean dark outline",
+    "size": {
+      "width": 48,
+      "height": 48
+    },
+    "directions": 8,
+    "view": "low top-down"
+  },
+  "spritesheet": {
+    "path": "cute_anime_girl_with_sho-Idle.png",
+    "cell_size": {
+      "width": 64,
+      "height": 64
+    },
+    "sheet_size": {
+      "width": 512,
+      "height": 320
+    },
+    "columns": 8,
+    "pivot": "cell-center",
+    "rows": [
+      {
+        "row": 0,
+        "type": "rotations",
+        "frame_count": 8,
+        "directions": [
+          "south",
+          "south-east",
+          "east",
+          "north-east",
+          "north",
+          "north-west",
+          "west",
+          "south-west"
+        ]
+      },
+      {
+        "row": 1,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "Walking",
+        "animation_group_id": "1ce75e10-4238-4042-b70f-068442eeb2b1",
+        "direction": "south"
+      },
+      {
+        "row": 2,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "Walking",
+        "animation_group_id": "1ce75e10-4238-4042-b70f-068442eeb2b1",
+        "direction": "east"
+      },
+      {
+        "row": 3,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "Walking",
+        "animation_group_id": "1ce75e10-4238-4042-b70f-068442eeb2b1",
+        "direction": "north"
+      },
+      {
+        "row": 4,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "Walking",
+        "animation_group_id": "1ce75e10-4238-4042-b70f-068442eeb2b1",
+        "direction": "west"
+      }
+    ]
+  },
+  "export_version": "1.0",
+  "export_date": "2026-12-02T20:32:22.209153+00:00"
+}
